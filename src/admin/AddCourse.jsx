@@ -12,30 +12,37 @@ const AddCourse = () => {
     e.preventDefault();
 
     try {
-      // Only sending text fields — no image
       const data = { title, description, price };
 
-      const res = await axios.post('https://server-course-1.onrender.com/api/courses', data, {
+      await axios.post('https://server-course-1.onrender.com/api/courses', data, {
         headers: { 'Content-Type': 'application/json' },
       });
 
-      setMessage('Course added successfully!');
+      setMessage('✅ Course added successfully!');
       setTitle('');
       setDescription('');
       setPrice('');
     } catch (error) {
-      setMessage('Error adding course.');
-      console.error(error);
+      setMessage('❌ Error adding course.');
+      console.error('Add course error:', error);
     }
   };
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans">
+    <div className="min-h-screen bg-white text-black font-sans flex">
       <Sidebar />
       <div className="flex-1 p-8">
-        <div className="max-w-xl bg-white p-6 rounded-lg shadow-md mx-auto">
+        <div className="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md">
           <h2 className="text-2xl font-semibold mb-4">Add New Course</h2>
-          {message && <p className="mb-4 text-green-600">{message}</p>}
+          {message && (
+            <p
+              className={`mb-4 ${
+                message.includes('successfully') ? 'text-green-600' : 'text-red-600'
+              }`}
+            >
+              {message}
+            </p>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -48,6 +55,7 @@ const AddCourse = () => {
                 className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
               />
             </div>
+
             <div>
               <label className="block font-medium mb-1">Description:</label>
               <textarea
@@ -57,6 +65,7 @@ const AddCourse = () => {
                 className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
               />
             </div>
+
             <div>
               <label className="block font-medium mb-1">Price:</label>
               <input
@@ -67,7 +76,7 @@ const AddCourse = () => {
                 className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
               />
             </div>
-      
+
             <button
               type="submit"
               className="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-md transition duration-200"
