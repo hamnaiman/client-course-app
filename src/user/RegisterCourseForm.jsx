@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import Swal from 'sweetalert2';
 
 const RegisterCourseForm = () => {
   const [formData, setFormData] = useState({
@@ -11,7 +12,6 @@ const RegisterCourseForm = () => {
     notes: '',
   });
 
-  const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -26,10 +26,23 @@ const RegisterCourseForm = () => {
     setLoading(true);
     try {
       await axios.post('https://server-course-1.onrender.com/api/registrations', formData);
-      setSuccess(true);
+      
+      Swal.fire({
+        title: '✅ Registration Successful!',
+        text: 'You have been registered for the course.',
+        icon: 'success',
+        confirmButtonColor: '#facc15', // yellow button
+      });
+
       setFormData({ name: '', email: '', phone: '', course: '', timing: '', notes: '' });
     } catch (error) {
-      alert('Something went wrong. Please try again.');
+      Swal.fire({
+        title: '❌ Failed!',
+        text: 'Something went wrong. Please try again.',
+        icon: 'error',
+        confirmButtonColor: '#ef4444', // red button
+      });
+      console.error(error);
     }
     setLoading(false);
   };
@@ -37,12 +50,6 @@ const RegisterCourseForm = () => {
   return (
     <div className="max-w-xl mx-auto bg-white p-6 rounded-2xl shadow-lg mt-10 border border-yellow-400">
       <h2 className="text-3xl font-bold text-yellow-600 mb-6 text-center">Course Registration</h2>
-
-      {success && (
-        <p className="text-green-600 font-semibold text-center mb-4 animate-pulse">
-          ✅ Registration Successful!
-        </p>
-      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {['name', 'email', 'phone', 'course', 'timing'].map((field) => (

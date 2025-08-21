@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
+import Swal from "sweetalert2";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -16,10 +17,20 @@ const Contact = () => {
     e.preventDefault();
     try {
       await axios.post("https://server-course-1.onrender.com/api/contact", formData);
-      alert("Message sent successfully!");
+      Swal.fire({
+        title: "✅ Message Sent!",
+        text: "We will get back to you soon.",
+        icon: "success",
+        confirmButtonColor: "#facc15", // yellow button
+      });
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {
-      alert("Failed to send message!");
+      Swal.fire({
+        title: "❌ Failed!",
+        text: "Something went wrong. Please try again later.",
+        icon: "error",
+        confirmButtonColor: "#ef4444", // red button
+      });
       console.error(err);
     }
   };

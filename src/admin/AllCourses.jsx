@@ -12,7 +12,7 @@ const AllCourses = () => {
 
   const fetchCourses = async () => {
     try {
-      const res = await axios.get('https://server-course-1.onrender.com/api/courses');
+      const res = await axios.get('http://localhost:5001/api/courses');
       setCourses(res.data);
     } catch (error) {
       console.error('Error fetching courses:', error);
